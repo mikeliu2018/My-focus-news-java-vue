@@ -1,0 +1,15 @@
+FROM node:18-alpine
+
+WORKDIR /app
+
+# 先複製 package.json 和 package-lock.json 進行安裝
+COPY package*.json ./
+RUN npm install
+
+# 複製其他原始碼 (開發環境主要靠 Volume，這步是保險)
+COPY . .
+
+EXPOSE 3000
+
+# 啟動 Vite 開發伺服器
+CMD ["npm", "run", "dev"]

@@ -1,0 +1,11 @@
+FROM maven:3.9-eclipse-temurin-17
+
+# Install inotify-tools for file watching
+RUN apt-get update && apt-get install -y inotify-tools
+
+WORKDIR /app
+
+COPY backend/script/entrypoint.sh /usr/local/bin/entrypoint.sh
+RUN chmod +x /usr/local/bin/entrypoint.sh
+
+ENTRYPOINT ["/usr/local/bin/entrypoint.sh"]
